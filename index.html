@@ -16,7 +16,7 @@
 
   CAMBIOS FRECUENTES
     • Agregar / quitar / renombrar un reporte ... tabla ROWS (árbol "OSA Matrix") o COLLAB_ROWS (árbol "Colaborations OSA")
-    • Enlaces del Glosario ...................... lista GLOSSARY (sección 1 del script)
+    • Enlace del Glosario ....................... atributo href del botón "Glosario" en el HTML (cabecera)
     • Poner o cambiar el enlace de Power BI ..... última columna de esa misma fila de ROWS
     • Colores de marca ......................... variables de la sección 0 del <style>
     • Textos fijos (títulos, descripciones) ..... en el HTML; busque el texto
@@ -141,24 +141,13 @@ button { font: inherit; color: inherit; }
 .sep { width: 1px; height: 40px; background: rgba(255, 255, 255, .28); }   /* línea entre Mondelēz y el logo */
 .logo { display: block; height: 46px; width: auto; max-width: 100%; }
 /* Cinta de colores de marca (portada, banda de Reportes y pie). Ajuste los % para cambiar el ancho de cada color */
-/* Botón y panel de Glosario (a la derecha de la cabecera) */
+/* Botón de Glosario (enlace, a la derecha de la cabecera) */
 .top { z-index: 5; }   /* por encima del título para que el panel del Glosario no quede detrás */
 .top-in { position: relative; }
 .gloss { margin-left: auto; position: relative; }
-.gl-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border: 1px solid #6FA8FF; border-radius: 999px; background: linear-gradient(180deg, #2F7BFF, #005BD8); box-shadow: 0 0 0 0 rgba(61, 139, 255, .6), 0 4px 14px rgba(0, 91, 216, .45); font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #fff; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; animation: glow 3.2s ease-in-out infinite; }
-.gl-btn:hover, .gl-btn[aria-expanded="true"] { background: linear-gradient(180deg, #5C9BFF, #1A6FF0); transform: translateY(-1px); }
+.gl-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border: 1px solid #6FA8FF; border-radius: 999px; background: linear-gradient(180deg, #2F7BFF, #005BD8); box-shadow: 0 0 0 0 rgba(61, 139, 255, .6), 0 4px 14px rgba(0, 91, 216, .45); font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #fff; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; animation: glow 3.2s ease-in-out infinite; }
+.gl-btn:hover { background: linear-gradient(180deg, #5C9BFF, #1A6FF0); transform: translateY(-1px); }
 @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(61, 139, 255, .55), 0 4px 14px rgba(0, 91, 216, .45); } 50% { box-shadow: 0 0 0 7px rgba(61, 139, 255, 0), 0 4px 14px rgba(0, 91, 216, .45); } }
-.gl-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: 300px; max-width: calc(100vw - 32px); padding: 16px 16px 12px; border: 1px solid var(--line); border-radius: 12px; background: #0C1838; box-shadow: 0 14px 36px rgba(0, 0, 0, .55); }
-.gl-title { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gl-desc { margin: 2px 0 10px; font-size: 12px; color: var(--muted); }
-.gl-list { display: flex; flex-direction: column; gap: 6px; }
-.gl { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, .05); text-decoration: none; color: var(--ink); }
-.gl b { display: block; font-size: 13px; font-weight: 600; }
-.gl small { display: block; font-size: 11px; color: var(--muted); }
-.gl svg { flex: none; width: 14px; height: 14px; color: var(--gold); }
-a.gl:hover { background: rgba(254, 191, 2, .14); }
-.gl.soon { cursor: default; }
-.gl.soon span { opacity: .65; }
 
 .stripe { height: 3px; background: linear-gradient(90deg, var(--navy) 0 50%, var(--blue) 50% 72%, var(--purple) 72% 80%, var(--orange) 80% 92%, var(--gold) 92% 100%); }
 
@@ -381,17 +370,12 @@ a.gl:hover { background: rgba(254, 191, 2, .14); }
       <div class="brand">Mondelēz<small>International</small></div>
       <div class="sep"></div>
       <img class="logo" src="logo.png" alt="OSA Matrix" width="285" height="132">
-      <!-- Glosario: botón + panel pequeño. Los enlaces salen de GLOSSARY (script, sección 1) -->
+      <!-- Glosario: enlace directo a la carpeta "01 - Data Glossary" de SharePoint (cambie el href para otro destino) -->
       <div class="gloss">
-        <button class="gl-btn" id="gl-btn" aria-expanded="false" aria-controls="gl-panel">
+        <a class="gl-btn" href="https://collaboration.mdlz.com/sites/WACAMOSAMatrix/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FWACAMOSAMatrix%2FDocumentos%20compartidos%2F02%20%2D%20Data%20Dictionary%20%26%20Semantic%20Model%2F01%20%2D%20Data%20Glossary&amp;viewid=0369ad46%2D7e82%2D45ba%2D9f22%2D1b74448ab7df" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
           Glosario
-        </button>
-        <div class="gl-panel" id="gl-panel" hidden>
-          <p class="gl-title">Glosario</p>
-          <p class="gl-desc">Consulta de términos, indicadores y procesos de OSA Matrix.</p>
-          <div class="gl-list" id="gl-list"></div>
-        </div>
+        </a>
       </div>
     </div>
     <div class="stripe"></div>
@@ -534,14 +518,6 @@ var ROWS = [
 var COLLAB_ROWS = [
   ["Colaborations OSA", "Incentives", "O", "Dashboard Incentivos", "https://app.powerbi.com/reportEmbed?reportId=d4aca3cb-5988-4133-a4ec-eb8c0368cf1c&autoAuth=true&ctid=18a01ad8-9727-498a-a47d-17374c6fd9f7"],
   ["Colaborations OSA", "E-Commerce", "OS", "E-Commerce", "https://app.powerbi.com/reportEmbed?reportId=1fc2a13e-9715-489f-ba96-7493e364030e&autoAuth=true&ctid=18a01ad8-9727-498a-a47d-17374c6fd9f7"]
-];
-
-/* Glosario (botón de la cabecera). Un renglón por enlace: { name, desc, url }.
-   Con url "" aparece como "Próximamente". Para agregar uno, copie un renglón. */
-var GLOSSARY = [
-  { name: "Términos y definiciones", desc: "Conceptos clave de OSA Matrix", url: "" },
-  { name: "Indicadores (KPIs)", desc: "Cómo se calcula cada indicador", url: "" },
-  { name: "Procesos y subprocesos", desc: "Qué cubre cada área", url: "" }
 ];
 
 /* Tooltip de los subprocesos (aparece al pasar el mouse o enfocar con teclado sobre un subproceso del árbol).
@@ -992,28 +968,11 @@ document.getElementById("rfilters").addEventListener("click", function (e) {
   }
 
   document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a.report[href], a.rcard[href], a.gl[href]") : null;
+    var a = e.target.closest ? e.target.closest("a.report[href], a.rcard[href], a.gl-btn[href]") : null;
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
     e.preventDefault();
     openOutside(a.href);
   });
-})();
-
-/* =====================================================================
-   8b. GLOSARIO: botón de la cabecera. Se cierra al pulsar fuera o con Esc.
-   ===================================================================== */
-(function () {
-  var btn = document.getElementById("gl-btn"), panel = document.getElementById("gl-panel");
-  document.getElementById("gl-list").innerHTML = GLOSSARY.map(function (g) {
-    var note = [g.desc, g.url ? "" : "Próximamente"].filter(Boolean).join(" · ");
-    var inner = "<span><b>" + esc(g.name) + "</b>" + (note ? "<small>" + esc(note) + "</small>" : "") + "</span>";
-    return g.url ? '<a class="gl" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + inner + ARROW + "</a>"
-                 : '<div class="gl soon">' + inner + "</div>";
-  }).join("");
-  function setOpen(o) { panel.hidden = !o; btn.setAttribute("aria-expanded", o); }
-  btn.addEventListener("click", function () { setOpen(panel.hidden); });
-  document.addEventListener("click", function (e) { if (!panel.hidden && !e.target.closest(".gloss")) setOpen(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
 })();
 
 /* =====================================================================
